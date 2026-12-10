@@ -8,7 +8,7 @@ from app.services.ingest import ingest_repository
 
 def main(url: str) -> None:
     result = ingest_repository(url)
-    repo = str(getattr(result.repo, "full_name", result.repo))
+    repo = result.repo["full_name"]
     out = chunk_documents(repo, result.documents)
     sizes = [len(c.text) for c in out.chunks]
 
