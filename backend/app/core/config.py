@@ -14,5 +14,14 @@ class Settings(BaseSettings):
     app_env: str = "development"
     github_token: str = ""
 
+    openai_api_key: str = ""
+    embedding_model: str = "text-embedding-3-small"
+    embedding_dim: int = 1536
+
+    pinecone_api_key: str = ""
+    pinecone_index_name: str = "gitrag"
+    pinecone_cloud: str = "aws"
+    pinecone_region: str = "us-east-1"
+
 
 settings = Settings()
