@@ -2,7 +2,7 @@
 
 RAG-based GitHub repository analysis platform. Point it at a public GitHub repository and ask natural-language questions about the codebase. Answers are grounded in the retrieved code, with file references.
 
-> **Status:** early development. Only the project skeleton exists so far; see the progress table below.
+> **Status:** early development. The backend can ingest a public GitHub repository; see the progress table below.
 
 ## Planned architecture
 
@@ -34,7 +34,8 @@ RAG-based GitHub repository analysis platform. Point it at a public GitHub repos
 | 1. Environment and GitHub setup | Done |
 | 2. FastAPI backend running | Done |
 | 3. React frontend running | Done |
-| 4-12. Ingestion, RAG, chat UI, auth, Docker, CI/CD, deployment | Not started |
+| 4. GitHub ingestion (URL validation, file filtering, parallel download, POST /ingest) | Done |
+| 5-12. Chunking, embeddings, RAG, chat UI, auth, Docker, CI/CD, deployment | Not started |
 
 ## Local setup
 
