@@ -2,7 +2,7 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# .env lives in the project root: backend/app/core/config.py -> up three folders.
+# .env lives in the project root.
 ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
 
 
@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     github_token: str = ""
 
-    openai_api_key: str = ""
-    embedding_model: str = "text-embedding-3-small"
+    gemini_api_key: str = ""
+    embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 1536
 
     pinecone_api_key: str = ""

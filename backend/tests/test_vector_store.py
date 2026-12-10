@@ -77,7 +77,34 @@ def test_query_repo_formats_hits():
     index = FakeIndex()
     index.matches = [SimpleNamespace(score=0.9, metadata={
         "path": "a.py", "start_line": 147.0, "end_line": 170.0, "chunk_index": 4.0, "text": "x"})]
-    hits = query_repo(index, "u1", "o/r", [0.0], top_k=3)
+    hits = query_repo(index, "u1", "o/r", [0.0] * settings.embedding_dim, top_k=3)
     assert hits[0]["score"] == 0.9
     assert hits[0]["start_line"] == 147 and isinstance(hits[0]["start_line"], int)
     assert hits[0]["path"] == "a.py"
+
+def test_upsert_rejects_non_finite_vectors():
+    import math
+    import pytest
+
+    index = FakeIndex()
+    chunk = make_chunk(0)
+    vector = [0.0] * settings.embedding_dim
+    vector[0] = float("nan")
+
+    with pytest.raises(ValueError, match="finite"):
+        upsert_chunks(index, "u1", "o/r", [chunk], [vector])
+
+
+def test_query_rejects_wrong_dimension():
+    import pytest
+
+    with pytest.raises(ValueError, match="dimensions"):
+        query_repo(FakeIndex(), "u1", "o/r", [0.0, 1.0])
+
+
+def test_upsert_rejects_mismatched_counts():
+    import pytest
+
+    with pytest.raises(ValueError, match="must match"):
+        upsert_chunks(FakeIndex(), "u1", "o/r", [make_chunk(0)], [])
+
