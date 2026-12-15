@@ -35,10 +35,7 @@ def main(url: str) -> None:
         other = query_repo(index, "other-user", res.repo, qv, top_k=3)
         print("\nisolation: other user's hits =", len(other))
     finally:
-        if res is not None:
-            delete_repo(index, "live-test", res.repo)
-            print("after delete, count 0 reached:", wait_for_count(index, "live-test", res.repo, 0))
-
+        print("Keeping indexed vectors for chat testing.")
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "https://github.com/pallets/flask")

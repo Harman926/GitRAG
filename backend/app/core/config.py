@@ -13,7 +13,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     github_token: str = ""
-
+    generation_model: str = "gemini-3.5-flash-lite"
     gemini_api_key: str = ""
     embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 1536
